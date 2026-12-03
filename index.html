@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gitonga Systems — Software Studio</title>
-  <meta name="description" content="Gitonga Systems is a Nairobi software studio building web and mobile applications and the reliable systems behind them.">
+  <title>Gitonga Systems — Software & Digital Studio</title>
+  <meta name="description" content="Gitonga Systems is a Nairobi studio building web and mobile apps — and running digital marketing, social media, video and content for schools, products and businesses.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gitonga Systems — Software & Digital Studio">
+  <meta property="og:description" content="A Nairobi studio building web & mobile apps and growing brands online — social media, content, video and design.">
+  <meta property="og:url" content="https://gitongasystems.co.ke">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
@@ -14,16 +20,80 @@
 
   <div class="topbar">
     <div class="wrap">
-      <div class="brand"><span class="logo"></span>Gitonga Systems</div>
+      <div class="brand"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><polygon points="44,24 34,41.3 14,41.3 4,24 14,6.7 34,6.7"/><text x="24" y="31" font-family="Space Grotesk,Arial" font-size="18" font-weight="700" text-anchor="middle">G</text></svg>Gitonga Systems</div>
       <a class="cta" href="#contact">Get in touch</a>
     </div>
   </div>
 
   <header class="hero">
+    <div class="codebg" aria-hidden="true"><pre>const express = require('express');
+const router = express.Router();
+
+async function deposit(req, res) {
+  const { amount, account } = req.body;
+  const db = await pool.connect();
+  try {
+    await db.query('BEGIN');
+    const bal = await ledger.post(db, account, amount);
+    await db.query('COMMIT');
+    return res.json({ ok: true, balance: bal });
+  } catch (err) {
+    await db.query('ROLLBACK');
+    return res.status(500).json({ error: err.message });
+  } finally {
+    db.release();
+  }
+}
+
+SELECT account, SUM(debit) - SUM(credit) AS balance
+FROM ledger_entries
+GROUP BY account
+HAVING SUM(debit) &lt;&gt; SUM(credit);
+
+export default function App() {
+  const [data, setData] = useState(null);
+  useEffect(() =&gt; { fetchBalance().then(setData); }, []);
+  return &lt;Dashboard balance={data?.balance} /&gt;;
+}
+
+$ docker compose up -d --build
+
+const express = require('express');
+const router = express.Router();
+
+async function deposit(req, res) {
+  const { amount, account } = req.body;
+  const db = await pool.connect();
+  try {
+    await db.query('BEGIN');
+    const bal = await ledger.post(db, account, amount);
+    await db.query('COMMIT');
+    return res.json({ ok: true, balance: bal });
+  } catch (err) {
+    await db.query('ROLLBACK');
+    return res.status(500).json({ error: err.message });
+  } finally {
+    db.release();
+  }
+}
+
+SELECT account, SUM(debit) - SUM(credit) AS balance
+FROM ledger_entries
+GROUP BY account
+HAVING SUM(debit) &lt;&gt; SUM(credit);
+
+export default function App() {
+  const [data, setData] = useState(null);
+  useEffect(() =&gt; { fetchBalance().then(setData); }, []);
+  return &lt;Dashboard balance={data?.balance} /&gt;;
+}
+
+$ docker compose up -d --build</pre></div>
     <div class="wrap">
       <div class="eyebrow">Software studio · Nairobi, Kenya</div>
-      <h1>Software built for the real world.</h1>
+      <h1>Software built for <span class="hl">the real world.</span></h1>
       <p class="sub">Gitonga Systems designs and builds web and mobile applications — and the secure, reliable backends that power them. We specialise in systems that handle real users and real money.</p>
+      <p class="note"><em>// production-grade engineering, from Nairobi to the world</em></p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#contact">Start a project</a>
         <a class="btn btn-ghost" href="#services">What we do</a>
@@ -31,10 +101,17 @@
       <div class="stats">
         <span><b>Full-stack</b>Web, mobile &amp; APIs</span>
         <span><b>Fintech-grade</b>Payments &amp; ledgers</span>
+        <span><b>Digital growth</b>Social, content &amp; video</span>
         <span><b>Production</b>Built to stay up</span>
       </div>
     </div>
   </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Node.js</span><span>Express</span><span>React</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Docker</span><span>Linux</span><span>M-Pesa</span><span>REST APIs</span><span>Metropol CRB</span><span>Node.js</span><span>Express</span><span>React</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Docker</span><span>Linux</span><span>M-Pesa</span><span>REST APIs</span><span>Metropol CRB</span>
+    </div>
+  </div>
 
   <section id="services">
     <div class="wrap">
@@ -78,15 +155,49 @@
     </div>
   </section>
 
-  <section class="product band">
+  <section id="marketing" class="band">
     <div class="wrap">
-      <div class="inner">
-        <div>
-          <span class="chip">In development</span>
-          <h2>Sawazi</h2>
-          <p>Our own product, currently in the works. This section is a placeholder until the product idea is locked.</p>
+      <div class="sec-head">
+        <div class="eyebrow">Digital marketing &amp; content</div>
+        <h2>Grow your brand online</h2>
+        <p>Beyond software, we help schools, products and local businesses show up well online — and turn attention into real enquiries and sign-ups.</p>
+      </div>
+      <div class="grid">
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg></div>
+          <h3>Social Media Marketing</h3>
+          <p>Facebook, Instagram and TikTok managed end-to-end — growing your audience and turning followers into real enquiries.</p>
         </div>
-        <div class="brandmark">Sawazi</div>
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
+          <h3>Video Editing &amp; Reels</h3>
+          <p>Short promos, reels and event highlights, edited to be watched, shared and remembered.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7a2.8 2.8 0 00-4-4l-7 7-1 5z"/><path d="M14.5 6.5l3 3"/></svg></div>
+          <h3>Graphic Design &amp; Branding</h3>
+          <p>Posters, flyers, logos and social graphics that keep you looking professional and consistent everywhere.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+          <h3>Paid Ads &amp; Campaigns</h3>
+          <p>Targeted Facebook and Instagram campaigns, set up and tracked, so your spend brings measurable results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How we work</div>
+        <h2>From idea to shipped</h2>
+        <p>A simple way of working that keeps you in the loop and gets real results in front of real people.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>Scope</h3><p>We start by understanding what you're building and what success looks like, then agree a clear plan.</p></div>
+        <div class="step"><span class="num">02</span><h3>Build</h3><p>We design and engineer it in small, tested steps, so you can see progress and steer as we go.</p></div>
+        <div class="step"><span class="num">03</span><h3>Ship &amp; support</h3><p>We deploy it, keep it running, and stay available for what comes next.</p></div>
       </div>
     </div>
   </section>
@@ -94,16 +205,16 @@
   <section class="founder">
     <div class="wrap">
       <div class="inner">
-        <div class="portrait"><img src="assets/founder.jpg" alt="Gitonga Gideon Kareithi, Founder and CEO of Gitonga Systems"></div>
+        <div class="portrait framed"><img src="assets/founder-portrait.jpg" alt="Gitonga Gideon Kareithi, Founder and CEO of Gitonga Systems"></div>
         <div>
           <div class="eyebrow">Founder</div>
           <h2>Gitonga Gideon Kareithi</h2>
           <div class="role">Founder &amp; CEO · Gitonga Systems</div>
           <p>Gideon is a full-stack software engineer who builds and operates production systems for a living. He has engineered a live savings-and-credit platform — a double-entry ledger, M-Pesa payments and credit-referencing — handling real customers and real money.</p>
           <p>He started Gitonga Systems to bring that same standard of engineering to other businesses, and to build products of its own. The focus is simple: software that actually works when it reaches real people.</p>
+          <p>Alongside engineering, he helps brands grow online end-to-end — building their website, running their social media, and producing the graphics and video to match.</p>
           <div class="links">
-            <a href="https://github.com/GiddieK" target="_blank" rel="noopener">github.com/GiddieK</a>
-            <span class="muted-txt">BSc Computer Science, Rongo University</span>
+            <span class="muted-txt">BSc Computer Science</span>
           </div>
         </div>
       </div>
@@ -116,9 +227,10 @@
         <div class="eyebrow light">Let's build something</div>
         <h2>Have a project in mind?</h2>
         <p>Tell us what you're building and we'll help you ship it.</p>
+        <a class="btn btn-light" href="mailto:kareithigitonga@gmail.com?subject=Project%20enquiry">Email us</a>
         <div class="cgrid">
-          <div><span class="k">Email</span>kareithigitonga@gmail.com</div>
-          <div><span class="k">Phone</span>+254&nbsp;716&nbsp;394&nbsp;652</div>
+          <div><span class="k">Email</span><a href="mailto:kareithigitonga@gmail.com">kareithigitonga@gmail.com</a></div>
+          <div><span class="k">WhatsApp</span><a href="https://wa.me/254716394652" target="_blank" rel="noopener">+254&nbsp;716&nbsp;394&nbsp;652</a></div>
           <div><span class="k">Web</span>gitongasystems.co.ke</div>
           <div><span class="k">Location</span>Nairobi, Kenya</div>
         </div>
@@ -127,6 +239,22 @@
   </section>
 
   <footer><div class="wrap"><span>© 2026 Gitonga Systems Limited</span><span>·</span><span>Nairobi, Kenya</span></div></footer>
+
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window)) return;
+      var els = document.querySelectorAll('.sec-head, .grid, .steps, .founder .inner, .contact .inner, .marquee');
+      els.forEach(function (el) { el.classList.add('reveal'); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 
 </body>
 </html>
